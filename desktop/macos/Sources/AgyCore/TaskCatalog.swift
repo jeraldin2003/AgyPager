@@ -144,8 +144,43 @@ public struct TaskCatalog: Sendable {
             return .accepted
 
         case .prompt:
-            // Handled asynchronously by PromptDispatcher in Phase 3
+            // Handled asynchronously by PromptDispatcher; mark accepted
             return .accepted
         }
+    }
+
+    @discardableResult
+    public mutating func applyPromptProgress(_ event: PromptProgressEvent, now: Date = .now) -> Bool {
+        var task = store.tasks.first(where: { $0.id == event.taskID }) ?? TaskSnapshot(
+            id: event.taskID,
+            source: .antigravityCLI,
+            projectName: "Antigravity",
+            title: "Remote Prompt",
+            lifecycle: .running,
+            activity: .thinking,
+            startedAt: now,
+            updatedAt: now,
+            capabilities: [.prompt]
+        )
+        task.updatedAt = now
+        if let step = event.latestStep {
+            task.latestStep = step
+        }
+        if let msg = event.assistantMessage {
+            task.lastAssistantMessage = msg
+        }
+        if event.isFinished {
+            task.lifecycle = event.didFail ? .interrupted : .succeeded
+            task.activity = nil
+            task.completedAt = now
+            task.isUnread = true
+            task.capabilities = [.prompt]
+        } else {
+            task.lifecycle = .running
+            task.completedAt = nil
+        }
+        store.upsert(task)
+        revision &+= 1
+        return true
     }
 }

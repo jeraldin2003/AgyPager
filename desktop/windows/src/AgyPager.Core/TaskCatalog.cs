@@ -181,6 +181,47 @@ public sealed class TaskCatalog
         }
     }
 
+    public bool ApplyPromptProgress(PromptProgressEvent evt, DateTimeOffset? now = null)
+    {
+        var current = now ?? DateTimeOffset.UtcNow;
+        var ts = current.ToUnixTimeMilliseconds();
+        var existing = _tasks.FirstOrDefault(t => t.Id == evt.TaskId);
+
+        var task = existing ?? new TaskSnapshot(
+            Id: evt.TaskId,
+            Source: AgentSource.AntigravityCLI,
+            ProjectName: "Antigravity",
+            Title: "Remote Prompt",
+            UserPrompt: null,
+            LatestStep: evt.LatestStep,
+            LastAssistantMessage: evt.AssistantMessage,
+            Subagents: [],
+            Lifecycle: AgentLifecycle.Running,
+            Activity: AgentActivity.Thinking,
+            StartedAt: ts,
+            UpdatedAt: ts,
+            CompletedAt: null,
+            IsUnread: false,
+            IsPinned: false,
+            IsMuted: false,
+            Capabilities: [TaskCapability.Prompt]);
+
+        task = task with
+        {
+            UpdatedAt = ts,
+            LatestStep = evt.LatestStep ?? task.LatestStep,
+            LastAssistantMessage = evt.AssistantMessage ?? task.LastAssistantMessage,
+            Lifecycle = evt.IsFinished ? (evt.DidFail ? AgentLifecycle.Interrupted : AgentLifecycle.Succeeded) : AgentLifecycle.Running,
+            Activity = evt.IsFinished ? null : AgentActivity.Thinking,
+            CompletedAt = evt.IsFinished ? ts : null,
+            IsUnread = evt.IsFinished || task.IsUnread
+        };
+
+        Upsert(task, current);
+        Revision++;
+        return true;
+    }
+
     private void Upsert(TaskSnapshot task, DateTimeOffset now)
     {
         var idx = _tasks.FindIndex(t => t.Id == task.Id);
