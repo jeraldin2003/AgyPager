@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "messageId": "11111111-2222-3333-4444-555555555555",
+  "type": "control.request",
+  "sentAt": 1785067200000,
+  "deviceId": "phone-fixture-01",
+  "sequence": 1,
+  "nonce": "nonce-fixture-001",
+  "payload": {
+    "action": "prompt",
+    "cwd": "/Users/dev/Projects/AgyPager",
+    "model": "flash",
+    "taskID": "new",
+    "value": "Run all unit tests and summarize failures"
+  },
+  "signature": ""
+}

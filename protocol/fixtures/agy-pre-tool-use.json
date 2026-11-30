@@ -1,0 +1,18 @@
+{
+  "conversationId": "conv-fixture-01",
+  "workspacePaths": ["/Users/dev/Projects/AgyPager"],
+  "transcriptPath": "/Users/dev/Projects/AgyPager/.gemini/antigravity-cli/transcript.jsonl",
+  "artifactDirectoryPath": "/Users/dev/Projects/AgyPager/.gemini/antigravity-cli/artifacts",
+  "modelName": "flash",
+  "lastUserInput": "Run the test suite",
+  "hookEventName": "PreToolUse",
+  "cwd": "/Users/dev/Projects/AgyPager",
+  "stepIdx": 4,
+  "toolCall": {
+    "id": "toolu_01",
+    "name": "run_command",
+    "args": {
+      "CommandLine": "swift test"
+    }
+  }
+}

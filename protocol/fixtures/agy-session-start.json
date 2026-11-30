@@ -1,0 +1,10 @@
+{
+  "conversationId": "conv-fixture-01",
+  "workspacePaths": ["/Users/dev/Projects/AgyPager"],
+  "transcriptPath": "/Users/dev/Projects/AgyPager/.gemini/antigravity-cli/transcript.jsonl",
+  "artifactDirectoryPath": "/Users/dev/Projects/AgyPager/.gemini/antigravity-cli/artifacts",
+  "modelName": "flash",
+  "lastUserInput": "Fix the failing unit test",
+  "hookEventName": "SessionStart",
+  "cwd": "/Users/dev/Projects/AgyPager"
+}

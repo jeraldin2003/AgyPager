@@ -1,0 +1,8 @@
+.DS_Store
+.build/
+bin/
+obj/
+node_modules/
+mobile/ios/Pods/
+mobile/android/.gradle/
+mobile/android/app/build/

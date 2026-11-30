@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "messageId": "5de0ee90-56c1-4383-81a6-ef0f741932a0",
+  "type": "state.snapshot",
+  "sentAt": 1785067200000,
+  "payload": {
+    "tasks": [
+      {
+        "id": "conv-fixture-01",
+        "source": "antigravityCLI",
+        "projectName": "AgyPager",
+        "title": "Implement Phase 1 protocol",
+        "userPrompt": "Create the shared protocol fixtures",
+        "latestStep": "Writing protocol/fixtures/state-snapshot.json",
+        "lastAssistantMessage": "Creating canonical JSON fixtures for Phase 1.",
+        "lifecycle": "running",
+        "activity": "editing",
+        "startedAt": 1785067140000,
+        "updatedAt": 1785067200000,
+        "isUnread": false,
+        "isPinned": false,
+        "isMuted": false,
+        "capabilities": ["prompt", "interrupt"]
+      }
+    ],
+    "pendingRequests": []
+  }
+}

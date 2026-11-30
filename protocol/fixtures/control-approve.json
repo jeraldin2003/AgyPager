@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "messageId": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+  "type": "control.request",
+  "sentAt": 1785067205000,
+  "deviceId": "phone-fixture-01",
+  "sequence": 2,
+  "nonce": "nonce-fixture-002",
+  "payload": {
+    "action": "approve",
+    "taskID": "conv-fixture-01"
+  },
+  "signature": ""
+}
