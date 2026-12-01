@@ -10,6 +10,7 @@ let package = Package(
         .library(name: "AgyShared", targets: ["AgyShared"]),
         .library(name: "AgyCore", targets: ["AgyCore"]),
         .executable(name: "agypager-hooks", targets: ["AgyHooks"]),
+        .executable(name: "agypager-bridge", targets: ["AgyBridge"]),
     ],
     targets: [
         .target(name: "AgyShared"),
@@ -19,6 +20,10 @@ let package = Package(
         ),
         .executableTarget(
             name: "AgyHooks",
+            dependencies: ["AgyCore", "AgyShared"]
+        ),
+        .executableTarget(
+            name: "AgyBridge",
             dependencies: ["AgyCore", "AgyShared"]
         ),
         .testTarget(
