@@ -103,4 +103,4 @@ npm run ios
 npm run android
 ```
 
-> See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full phase-by-phase architecture and protocol details.
+> See [USER_GUIDE.md](USER_GUIDE.md) for how to use AgyPager day-to-day, and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full phase-by-phase architecture and protocol details.
