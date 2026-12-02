@@ -1,13 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, StatusBar } from 'react-native';
 import { NotificationCenter } from './alerts/NotificationCenter';
-import { MdnsLocator, SecureCredentialStore } from './native';
+import { MdnsLocator, NativeCrypto, SecureCredentialStore } from './native';
 import { PhoneSession, type PhoneSessionState } from './protocol/PhoneSession';
 import { ChatFeedScreen } from './screens/ChatFeedScreen';
 import { PairingScreen } from './screens/PairingScreen';
-
-// Replace with native HMAC module (e.g. react-native-quick-crypto) in production bundle
-const fallbackHmac = async (_keyBase64: string, _message: string): Promise<string> => '';
 
 export const App: React.FC = () => {
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -19,7 +16,7 @@ export const App: React.FC = () => {
       new PhoneSession({
         store: SecureCredentialStore,
         mdns: MdnsLocator,
-        hmacSha256: fallbackHmac,
+        hmacSha256: (key, msg) => NativeCrypto.hmacSha256(key, msg),
       }),
     [],
   );

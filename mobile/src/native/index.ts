@@ -26,10 +26,15 @@ export interface HapticsBridge {
   trigger(kind: 'approval' | 'success' | 'error'): void;
 }
 
+export interface CryptoBridge {
+  hmacSha256(keyBase64: string, message: string): Promise<string>;
+}
+
 const nativeMdns = NativeModules.AgyMdnsLocator as MdnsLocatorBridge | undefined;
 const nativeStore = NativeModules.AgySecureCredentialStore as SecureCredentialStoreBridge | undefined;
 const nativeAudio = NativeModules.AgyPcmAudioEngine as PcmAudioEngineBridge | undefined;
 const nativeHaptics = NativeModules.AgyHaptics as HapticsBridge | undefined;
+const nativeCrypto = NativeModules.AgyCrypto as CryptoBridge | undefined;
 
 export const MdnsLocator: MdnsLocatorBridge = nativeMdns ?? {
   async locate() {
@@ -51,4 +56,10 @@ export const PcmAudioEngine: PcmAudioEngineBridge = nativeAudio ?? {
 
 export const Haptics: HapticsBridge = nativeHaptics ?? {
   trigger() {},
+};
+
+export const NativeCrypto: CryptoBridge = nativeCrypto ?? {
+  async hmacSha256() {
+    throw new Error('AgyCrypto native module is not linked');
+  },
 };

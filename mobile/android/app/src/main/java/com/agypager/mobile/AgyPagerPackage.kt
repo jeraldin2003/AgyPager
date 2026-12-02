@@ -11,6 +11,7 @@ class AgyPagerPackage : ReactPackage {
         SecureCredentialStoreModule(reactContext),
         PcmAudioEngineModule(reactContext),
         HapticsModule(reactContext),
+        CryptoModule(reactContext),
     )
 
     override fun createViewManagers(reactContext: ReactApplicationContext): List<ViewManager<*, *>> = emptyList()
