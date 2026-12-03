@@ -4,5 +4,8 @@ bin/
 obj/
 node_modules/
 mobile/ios/Pods/
+mobile/ios/build/
+mobile/ios/.xcode.env.local
+mobile/ios/*.xcworkspace/xcuserdata/
 mobile/android/.gradle/
 mobile/android/app/build/
